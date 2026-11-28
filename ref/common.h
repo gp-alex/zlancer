@@ -1647,17 +1647,49 @@ struct Collision;
 /* 350 */
 struct MPCritSec;
 
+/* 450 */
+struct CString
+{
+  unsigned int len;
+  char str[260];                        ///< MAX_PATH
+};
+
 /* 351 */
-struct MD5Hash;
+struct MD5Hash
+{
+  CString str;
+};
 
 /* 352 */
 struct CPlayerAccount;
 
-/* 353 */
-struct Timing;
-
 /* 354 */
-struct Timing::Delta;
+struct Timing::Delta
+{
+  char delta[40];
+};
+
+/* 353 */
+struct Timing
+{
+  Timing::Delta delta;
+  unsigned int last_tick_ms;
+  int field_2C;
+  int field_30;
+  int field_34;
+  int field_38;
+  int field_3C;
+  double total_time;
+  double dt;
+  double raw_dt;
+  int frame_count;
+  int sp_pause_count;
+  bool net_stalled;
+  char _pad61[7];
+  double avg_frame_time;
+  int suspend_count;
+  int fps_frames;
+};
 
 /* 355 */
 struct EquipDescList;
@@ -1943,4 +1975,7 @@ struct CCounterMeasure;
 
 /* 448 */
 struct CMine;
+
+/* 449 */
+struct DACOM_CRC;
 

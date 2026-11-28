@@ -25,6 +25,7 @@ struct IUnknown;
 struct IUnknownVtbl;
 struct HDC__;
 struct tagWNDCLASSEXA;
+struct IAppStateVtbl;
 
 /* 1 */
 enum __bitmask __TI_flags
@@ -3779,4 +3780,486 @@ struct INI_Reader;
 
 /* 142 */
 struct FileMap;
+
+/* 143 */
+struct CacheString;
+
+/* 144 */
+struct ID_String;
+
+/* 145 */
+struct DACOM_CRC;
+
+/* 146 */
+struct Archetype;
+
+/* 147 */
+struct EquipDesc;
+
+/* 148 */
+struct Heap;
+
+/* 149 */
+struct Timing::Delta
+{
+  char delta[40];
+};
+
+/* 150 */
+struct CharacterProperties;
+
+/* 151 */
+struct DetailSwitchTable;
+
+/* 152 */
+struct RtcSlider;
+
+/* 153 */
+struct CostumeDescriptions;
+
+/* 154 */
+struct Universe;
+
+/* 155 */
+struct SetpointProperties;
+
+/* 156 */
+struct RoomData;
+
+/* 157 */
+struct HardpointSummary;
+
+/* 158 */
+struct BaseWatcher;
+
+/* 159 */
+struct Timing
+{
+  Timing::Delta delta;
+  unsigned int last_tick_ms;
+  int field_2C;
+  int field_30;
+  int field_34;
+  int field_38;
+  int field_3C;
+  double total_time;
+  double dt;
+  double raw_dt;
+  int frame_count;
+  int sp_pause_count;
+  bool net_stalled;
+  char _pad61[7];
+  double avg_frame_time;
+  int suspend_count;
+  int fps_frames;
+};
+
+/* 160 */
+struct GoodList;
+
+/* 161 */
+struct EquipDescList;
+
+/* 162 */
+struct CEquipTraverser;
+
+/* 163 */
+struct CEquipManager;
+
+/* 164 */
+struct CETractor;
+
+/* 165 */
+struct CBase;
+
+/* 166 */
+struct PhySys;
+
+/* 167 */
+struct CEquip;
+
+/* 168 */
+struct SubObjectID;
+
+/* 169 */
+struct CEShield;
+
+/* 170 */
+struct CECargo;
+
+/* 171 */
+struct Archetype::Root;
+
+/* 172 */
+struct CSimple;
+
+/* 173 */
+struct CObject;
+
+/* 174 */
+struct ActionDB;
+
+/* 175 */
+struct CEqObj;
+
+/* 176 */
+struct CShip;
+
+/* 177 */
+struct CSteering;
+
+/* 178 */
+struct Exclusion::NebulaExclusionZoneMgr;
+
+/* 179 */
+struct Rect;
+
+/* 180 */
+struct ScriptBehavior;
+
+/* 181 */
+struct AmbientScriptProperties;
+
+/* 182 */
+struct MarketGoodInfo;
+
+/* 183 */
+struct StyleNode;
+
+/* 184 */
+struct TextNode;
+
+/* 185 */
+struct JustifyNode;
+
+/* 186 */
+struct RDLRefNode;
+
+/* 187 */
+struct TRANode;
+
+/* 188 */
+struct GoodInfo;
+
+/* 189 */
+struct Archetype::EqObj;
+
+/* 190 */
+struct Loadout;
+
+/* 191 */
+struct PetalInterfaceDatabase;
+
+/* 192 */
+struct Reputation;
+
+/* 193 */
+struct TextRenderContext;
+
+/* 194 */
+struct TextPtrNode;
+
+/* 195 */
+struct XMLReader;
+
+/* 196 */
+struct Csys;
+
+/* 197 */
+struct BaseDataList;
+
+/* 198 */
+struct CharPlaceInfo;
+
+/* 199 */
+struct MarshalBuffer;
+
+/* 200 */
+struct MissionVendorProperties;
+
+/* 201 */
+struct MissionVendorAcceptance;
+
+/* 202 */
+struct NewsBroadcastProperties;
+
+/* 203 */
+struct Archetype::Gun;
+
+/* 204 */
+struct Archetype::ShieldGenerator;
+
+/* 205 */
+struct DeviceTRC;
+
+/* 206 */
+struct RenderDisplayList;
+
+/* 207 */
+struct ImageNode;
+
+/* 208 */
+struct ParagraphNode;
+
+/* 209 */
+struct CSolar;
+
+/* 210 */
+struct Watchable;
+
+/* 211 */
+struct CArchGroupManager;
+
+/* 212 */
+struct CArchGroup;
+
+/* 213 */
+struct GoodInfoList;
+
+/* 214 */
+struct IBehaviorManager;
+
+/* 215 */
+struct CEScanner;
+
+/* 216 */
+struct CEEngine;
+
+/* 217 */
+struct pub::AI::DirectiveTrailOp;
+
+/* 218 */
+struct pub::AI::DirectiveStrafeOp;
+
+/* 219 */
+struct pub::AI::DirectiveFaceOp;
+
+/* 220 */
+struct pub::AI::DirectiveGotoOp;
+
+/* 221 */
+struct pub::AI::DirectiveFormationOp;
+
+/* 222 */
+struct pub::AI::DirectiveDockOp;
+
+/* 223 */
+struct BehaviorTypes;
+
+/* 224 */
+struct CEGun;
+
+/* 225 */
+struct Exclusion::NebulaExclusionZone;
+
+/* 226 */
+struct AnimDB;
+
+/* 227 */
+struct CmnAsteroid;
+
+/* 228 */
+struct CmnAsteroid::CAsteroidField;
+
+/* 229 */
+struct Exclusion::AsteroidExclusionZoneMgr;
+
+/* 230 */
+struct Collision;
+
+/* 231 */
+struct ExhaustNozzleInfo;
+
+/* 232 */
+struct CELauncher;
+
+/* 233 */
+struct CECloakingDevice;
+
+/* 234 */
+struct EquipDescVector;
+
+/* 235 */
+struct CGuided;
+
+/* 236 */
+struct pub::AI::DirectiveDelayOp;
+
+/* 237 */
+struct pub::AI::DirectiveCancelOp;
+
+/* 238 */
+struct pub::AI::DirectiveFollowOp;
+
+/* 239 */
+struct CAttachedEquip;
+
+/* 240 */
+struct CEThruster;
+
+/* 241 */
+struct LogStream;
+
+/* 242 */
+struct CBeam;
+
+/* 243 */
+struct CDynamicAsteroid;
+
+/* 244 */
+struct CmnAsteroid::CAsteroidCube;
+
+/* 245 */
+struct CPlayerAccount;
+
+/* 246 */
+struct ClipNode;
+
+/* 247 */
+struct BinaryRDLReader;
+
+/* 248 */
+struct MediaPlayer;
+
+/* 249 */
+/// FixedString<N> { uint len; char str[N]; }
+struct FixedString260
+{
+  unsigned int len;
+  char str[260];                        ///< MAX_PATH
+};
+
+/* 250 */
+/// FixedString<N> { uint len; char str[N]; }
+struct FixedString128
+{
+  unsigned int len;
+  char str[128];
+};
+
+/* 251 */
+/// FixedString<N> { uint len; char str[N]; }
+struct FixedStringN
+{
+  unsigned int len;
+  char str[];
+};
+
+/* 252 */
+struct DisplayMode
+{
+  int adapter;
+  int refresh_rate;
+  int width;
+  int height;
+  int color_bpp;
+  int depth_bpp;
+  int field_18;
+  int field_1C;
+  int field_20;
+  bool flag_b;
+  bool fullscreen;
+  char _pad26[2];
+};
+
+/* 253 */
+struct FlConfig
+{
+  DisplayMode display;
+  int options[70];
+  FixedString260 ini_path;
+  FixedString260 data_path;
+  FixedString260 startup_movies[3];
+  FixedString260 gate_tunnels;
+  FixedString260 jump_effect;
+  bool run_in_background;
+  bool skip_machine_warnings;
+  char _pad87A[2];
+};
+
+/* 254 */
+struct ConfigOptionDefault
+{
+  int index;
+  const char *name;
+  int value;
+  int field_C;
+};
+
+/* 255 */
+struct CmdLine
+{
+  unsigned int argc;
+  char *argv[16];
+  char buf[516];
+};
+
+/* 256 */
+struct IAppState
+{
+  struct IAppStateVtbl *vtbl;
+};
+
+/* 257 */
+struct IAppStateVtbl
+{
+  void *slot00[7];
+  int (__thiscall *GetStateId)(struct IAppState *);
+  void (__thiscall *Init)(struct IAppState *);
+  void *slot24;
+  void (__thiscall *Refresh)(struct IAppState *);
+  void (__thiscall *OnResize)(struct IAppState *, int w, int h);
+  bool (__thiscall *Enter)(struct IAppState *, bool arg);
+  void (__thiscall *Leave)(struct IAppState *);
+  int (__stdcall *Update)(float dt);
+};
+
+/* 258 */
+/// use Timing::Delta
+struct FrameTimer
+{
+  char delta[40];
+  unsigned int last_tick_ms;
+  int field_2C;
+  int field_30;
+  int field_34;
+  int field_38;
+  int field_3C;
+  double total_time;
+  double dt;
+  double raw_dt;
+  int frame_count;
+  int sp_pause_count;
+  bool net_stalled;
+  char _pad61[7];
+  double avg_frame_time;
+  int suspend_count;
+  int fps_frames;
+};
+
+/* 259 */
+struct NetClient
+{
+  int field_0;
+  char cdp_client[144];
+  char field_94[244];
+  char wstring_name[16];
+  char wstring_password[16];
+  char field_1A8[64];
+  wchar_t char_name[28];
+  char string_hostname[16];
+  int port;
+  char field_234[140];
+  char selected_char_id[1];
+};
+
+/* 261 */
+struct std::vector::HMODULE
+{
+  char allocator;
+  char _pad1[3];
+  HMODULE *first;
+  HMODULE *last;
+  HMODULE *end;
+};
 
