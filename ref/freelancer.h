@@ -26,6 +26,8 @@ struct IUnknownVtbl;
 struct HDC__;
 struct tagWNDCLASSEXA;
 struct IAppStateVtbl;
+struct NNVoiceLine;
+struct std::list_node__NNVoiceLine__;
 
 /* 1 */
 enum __bitmask __TI_flags
@@ -632,7 +634,13 @@ struct Concurrency::details::VirtualProcessorRoot;
 struct std::codecvt_base;
 
 /* 112 */
-struct FmtStr;
+struct FmtStr
+{
+  unsigned int w0;
+  unsigned int w1;
+  unsigned __int8 b[14];
+  char _pad16[2];
+};
 
 /* 113 */
 struct MD5Hash;
@@ -3830,7 +3838,13 @@ struct RoomData;
 struct HardpointSummary;
 
 /* 158 */
-struct BaseWatcher;
+#pragma pack(push, 4)
+struct BaseWatcher
+{
+  void *ptr;
+  void *next;
+};
+#pragma pack(pop)
 
 /* 159 */
 struct Timing
@@ -4261,5 +4275,280 @@ struct std::vector::HMODULE
   HMODULE *first;
   HMODULE *last;
   HMODULE *end;
+};
+
+/* 262 */
+typedef unsigned __int8 u8;
+
+/* 263 */
+typedef unsigned __int16 u16;
+
+/* 264 */
+typedef unsigned int u32;
+
+/* 265 */
+#pragma pack(push, 4)
+struct HeaderStaticFloats
+{
+  float k_0_6;
+  float k_neg0_6_a;
+  float k_neg0_6_b;
+};
+#pragma pack(pop)
+
+/* 266 */
+#pragma pack(push, 4)
+struct HeaderStaticPair
+{
+  __int16 value;
+  bool flag;
+  char _pad3;
+};
+#pragma pack(pop)
+
+/* 267 */
+#pragma pack(push, 4)
+struct HeaderStaticConsts
+{
+  HeaderStaticPair pairs[6];
+  HeaderStaticFloats floats;
+};
+#pragma pack(pop)
+
+/* 268 */
+#pragma pack(push, 4)
+struct FixedString32
+{
+  unsigned int len;
+  char str[32];
+};
+#pragma pack(pop)
+
+/* 269 */
+#pragma pack(push, 4)
+struct WinFactory
+{
+  void *vtbl;
+  struct WinFactory *next;
+  FixedString32 name;
+};
+#pragma pack(pop)
+
+/* 270 */
+#pragma pack(push, 4)
+struct Vector3
+{
+  float x;
+  float y;
+  float z;
+};
+#pragma pack(pop)
+
+/* 271 */
+#pragma pack(push, 4)
+struct Matrix3
+{
+  float m[3][3];
+};
+#pragma pack(pop)
+
+/* 272 */
+#pragma pack(push, 4)
+struct MsvcString
+{
+  char alloc;
+  char _p[3];
+  char *ptr;
+  unsigned int len;
+  unsigned int cap;
+};
+#pragma pack(pop)
+
+/* 273 */
+#pragma pack(push, 4)
+struct MsvcWString
+{
+  char alloc;
+  char _p[3];
+  wchar_t *ptr;
+  unsigned int len;
+  unsigned int cap;
+};
+#pragma pack(pop)
+
+/* 274 */
+#pragma pack(push, 4)
+struct MsvcVector
+{
+  char alloc;
+  char _p[3];
+  void *first;
+  void *last;
+  void *end;
+};
+#pragma pack(pop)
+
+/* 275 */
+#pragma pack(push, 4)
+struct MsvcMap
+{
+  char alloc;
+  char comp;
+  char _p[2];
+  void *head;
+  void *nil;
+  bool multi;
+  char _p2[3];
+  unsigned int size;
+};
+#pragma pack(pop)
+
+/* 276 */
+struct MsvcList
+{
+  char alloc;
+  char _p1[3];
+  std::list_node__NNVoiceLine__ **head;
+  unsigned int size;
+};
+
+/* 289 */
+struct std::list_node__NNVoiceLine__
+{
+  std::list_node__NNVoiceLine__ *next;
+  int field_4;
+  NNVoiceLine *voiceline;
+};
+
+/* 283 */
+struct NNVoiceLine
+{
+  unsigned int id;
+  char flag;
+  char _pad5[3];
+  void *sound;
+};
+
+/* 277 */
+#pragma pack(push, 4)
+struct FlHeap
+{
+  unsigned int elem_size;
+  void *free_list;
+  int max_free;
+  int free_count;
+};
+#pragma pack(pop)
+
+/* 278 */
+#pragma pack(push, 4)
+struct ShapeDB
+{
+  u8 alloc;
+  u8 comp;
+  u8 _pad[2];
+  void *head;
+  void *nil;
+  u8 multi;
+  u8 _pad2[3];
+  u32 size;
+  void *last_found;
+};
+#pragma pack(pop)
+
+/* 279 */
+/// use `FmtStr`
+struct FmtStr_layout
+{
+};
+
+/* 280 */
+struct Costume
+{
+  unsigned int head;
+  unsigned int body;
+  unsigned int left_hand;
+  unsigned int right_hand;
+  unsigned int accessory[8];
+  int accessories;
+};
+
+/* 281 */
+struct RadioMsg
+{
+  unsigned int sender_id;
+  unsigned int receiver_id;
+  Costume costume;
+  unsigned int voice_id;
+  unsigned int unk40;
+  unsigned int lines[16];
+  int line_count;
+  unsigned int unk88;
+  unsigned int unk8C;
+  unsigned int unk90;
+  unsigned int unk94;
+};
+
+/* 282 */
+struct RadioInbox
+{
+  unsigned int count;
+  RadioMsg msg[16];
+  unsigned int unk984;
+};
+
+/* 284 */
+struct PlayerWaypoint
+{
+  Vector3 pos;
+  unsigned int obj_id;
+  unsigned int sys_id;
+  int index;
+};
+
+/* 285 */
+struct MissionObjectiveLine
+{
+  FmtStr text;
+  int state;
+};
+
+/* 286 */
+struct MissionObjectiveInfo
+{
+  MsvcVector lines;
+  FmtStr title;
+  FmtStr text2;
+  unsigned __int8 kind;
+  char _pad41[3];
+};
+
+/* 287 */
+struct std::map__uint_MissionObjectiveInfo__
+{
+  char alloc;
+  char comp;
+  char _p[2];
+  void *head;
+  MissionObjectiveInfo *nil;
+  bool multi;
+  char _p2[3];
+  unsigned int size;
+};
+
+/* 288 */
+struct std::list__NNVoiceLine__
+{
+  char alloc;
+  char _p1[3];
+  std::list_node__NNVoiceLine__ **head;
+  unsigned int size;
+};
+
+/* 290 */
+struct ShapeTexRef
+{
+  int tex;
+  int id;
 };
 
